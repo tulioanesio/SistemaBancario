@@ -12,14 +12,11 @@ public class ContaBancaria {
         Random gerador = new Random();
 
         this.numeroConta = gerador.nextInt(10000);
+        this.saldo = 0.0;
     }
 
     public Integer getNumeroConta() {
         return numeroConta;
-    }
-
-    public void setNumeroConta(Integer numeroConta) {
-        this.numeroConta = numeroConta;
     }
 
     public String getTitular() {
@@ -34,24 +31,24 @@ public class ContaBancaria {
         return saldo;
     }
 
-    public void setSaldo(Double saldo) {
-        this.saldo = saldo;
-    }
-
     public void depositar(Double valor) {
-        this.saldo += valor;
 
         if(valor < 0)  throw new IllegalArgumentException("Você não pode depositar um valor negativo!");
+
+        this.saldo += valor;
 
         System.out.println("O valor de " + valor + " foi depositado com sucesso!");
     }
 
     public void sacar(Double valor) {
-        this.saldo -= valor;
 
         if(valor > saldo) throw new IllegalArgumentException("Você não pode sacar um valor maior que o saldo");
         if(valor < 0)  throw new IllegalArgumentException("Você não pode sacar um valor negativo!");
 
-        System.out.println("O valor de " + valor + " foi sacado com sucesso!");
+        this.saldo -= valor;
+
+        Double valorSacado = valor - 0.5;
+
+        System.out.println("O valor de " + valorSacado + " foi sacado com sucesso!");
     }
 }
